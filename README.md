@@ -5,12 +5,28 @@
 
 Inspectors scan a QR code on an Android handheld (PDA) to load the checklist and limits for the equipment, process, and current project. Supervisors use the web console to schedule inspections, resolve exceptions, and review each machine’s history. Both clients connect to the same service on a private network.
 
+![Web dashboard comparing planned and completed inspections by time and process](docs/preview/showcase/01-Dashboard.png)
+
+*Screens use demo data. Recovery tests ran in a local environment.*
+
+## 📋 Core features
+
+- **Field inspections** · Attach photos or dictate readings with on-device speech recognition. If the network drops, continue filling in an open form, then submit and check the receipt after reconnecting.
+
+![Android PDA with QR scanning, on-device voice input and pressure limit checks](docs/preview/showcase/02-Android.png)
+
+- **Shift schedules** · See missed inspections first. Repeat checks create separate records but count only once toward the scheduled task.
+- **Versioned checklists** · Define a base template per process and override limits by project. Each record keeps the standards and template version used at submission.
+- **Exceptions and reports** · Flag out-of-range readings, document resolutions, track corrections, and export monthly records by machine.
+
+![Shift scheduling and exception review with a required resolution note](docs/preview/showcase/03-Workflow.png)
+
+<details>
+<summary>More screens · Data entry, shift schedules and inspection history</summary>
+
 ![The web simulator flags a pressure reading of 0.68 MPa against a 0.60 MPa upper limit.](docs/preview/entry.png)
 
 *The web simulator flags a pressure reading of 0.68 MPa against a 0.60 MPa upper limit.*
-
-<details>
-<summary>View the inspection schedule and equipment history</summary>
 
 **Inspection schedule by shift**
 
@@ -22,14 +38,9 @@ Inspectors scan a QR code on an Android handheld (PDA) to load the checklist and
 
 </details>
 
-## 📋 Core features
-
-- **Field inspections** · Attach photos or dictate readings with on-device speech recognition. If the network drops, continue filling in an open form, then submit and check the receipt after reconnecting.
-- **Shift schedules** · See missed inspections first. Repeat checks create separate records but count only once toward the scheduled task.
-- **Versioned checklists** · Define a base template per process and override limits by project. Each record keeps the standards and template version used at submission.
-- **Exceptions and reports** · Flag out-of-range readings, document resolutions, track corrections, and export monthly records by machine.
-
 ## 🧩 Architecture
+
+![Android and React clients share a FastAPI service backed by PostgreSQL. A local recovery test restored 2,064 test records.](docs/preview/showcase/04-Architecture.png)
 
 | Component | Stack | Responsibilities |
 | --- | --- | --- |
