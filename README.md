@@ -1,28 +1,46 @@
-# PDA 无纸化设备巡检系统
+<h1 align="center">Paperless Equipment Inspection</h1>
 
-面向内网的设备巡检系统。巡检员用 Android PDA 扫码，系统按设备、工序和当前生产项目加载检查项与标准。管理人员在 Web 端安排巡检、跟进异常，并按设备追溯每次检查。
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center"><strong>Scan the equipment code → Check readings → Submit → Review exceptions</strong></p>
 
-## 核心功能
+Inspectors scan a QR code on an Android handheld (PDA) to load the checklist and limits for the equipment, process, and current project. Supervisors use the web console to schedule inspections, resolve exceptions, and review each machine’s history. Both clients connect to the same service on a private network.
 
-- **现场巡检** · 支持拍照和离线语音输入。断网时可继续填写已打开的表单，联网后提交并查询回执。
-- **计划与漏检** · 按班次生成任务，优先显示漏检设备。重复巡检分别留档，任务完成数只计一次。
-- **模板与标准** · 按工序维护基础模板，按项目调整标准。每次提交保留当时的标准和版本。
-- **异常与报表** · 自动标记超限项，记录处理说明和更正历史，支持按月导出设备巡检明细。
+![The web simulator flags a pressure reading of 0.68 MPa against a 0.60 MPa upper limit.](docs/preview/entry.png)
 
-[模拟填报](docs/preview/entry.png) · [巡检计划](docs/preview/plans.png) · [巡检记录](docs/preview/records.png) · [Excel 导入模板](docs/import-templates/)
+*The web simulator flags a pressure reading of 0.68 MPa against a 0.60 MPa upper limit.*
 
-## 技术架构
+<details>
+<summary>View the inspection schedule and equipment history</summary>
 
-| 组件 | 技术 | 职责 |
+**Inspection schedule by shift**
+
+![Inspection schedule by shift](docs/preview/plans.png)
+
+**Monthly inspection history for one machine**
+
+![Monthly inspection history for one machine](docs/preview/records.png)
+
+</details>
+
+## 📋 Core features
+
+- **Field inspections** · Attach photos or dictate readings with on-device speech recognition. If the network drops, continue filling in an open form, then submit and check the receipt after reconnecting.
+- **Shift schedules** · See missed inspections first. Repeat checks create separate records but count only once toward the scheduled task.
+- **Versioned checklists** · Define a base template per process and override limits by project. Each record keeps the standards and template version used at submission.
+- **Exceptions and reports** · Flag out-of-range readings, document resolutions, track corrections, and export monthly records by machine.
+
+## 🧩 Architecture
+
+| Component | Stack | Responsibilities |
 | --- | --- | --- |
-| Web 管理端 | React、TypeScript、Vite | 台账、模板、计划和报表 |
-| Android PDA | Kotlin、Jetpack Compose、Vosk | 扫码、填报、草稿和本地语音识别 |
-| API 服务 | Python、FastAPI、SQLAlchemy | 统一校验权限、判定异常、生成回执 |
-| 数据存储 | PostgreSQL、Alembic | 保存记录、附件和审计日志，管理数据库迁移 |
+| Web console | React, TypeScript, Vite | Equipment registry, checklists, schedules, reports |
+| Android PDA | Kotlin, Jetpack Compose, Vosk | Scanning, data entry, drafts, offline speech recognition |
+| API | Python, FastAPI, SQLAlchemy | Access control, limit checks, submission receipts |
+| Storage | PostgreSQL, Alembic | Inspection records, attachments, audit logs, schema migrations |
 
-## 本地启动（Windows）
+## 🚀 Run locally on Windows
 
-安装 Python 3.13、uv 和 Node.js 24，在项目根目录打开 PowerShell，依次执行以下命令。
+Install **Python 3.13**, **uv**, and **Node.js 24**. Open PowerShell in the repository root.
 
 ```powershell
 uv sync --frozen --python 3.13
@@ -32,15 +50,25 @@ Copy-Item node_modules/@fontsource/source-serif-4/LICENSE dist/Source-Serif-LICE
 .\.venv\Scripts\python.exe local.py serve
 ```
 
-首次启动自动初始化本地数据库和演示数据。打开 [管理端](http://127.0.0.1:8126)，使用 `admin` 登录，初始密码见本机 `.local/development-accounts.json`。请勿分享该文件。
+The first run creates a local database and loads sample data. Open the [web console](http://127.0.0.1:8126) and sign in as `admin`. The initial password is in `.local/development-accounts.json`. Keep this file private.
 
-## 内网部署（Linux）
+## 🐧 Deploy on Linux
 
-1. 在项目根目录执行 `docker build --target release -t paperless-inspection:release .`。
-2. 为迁移和应用容器设置 `INSPECTION_ENV=production`，通过 `INSPECTION_URL` 注入独立 PostgreSQL 连接串（`postgresql+psycopg`）。将 `INSPECTION_QR_BASE` 设为内网 HTTPS 根地址。
-3. 在镜像中单独执行 `alembic upgrade head`。首次安装到空库时，交互执行 `python -m backend.first_admin W1 一车间 admin 管理员`，按提示设置口令。
-4. 启动应用容器，将 HTTPS 入口反向代理至容器端口 `8000`。检查 `/healthz`，登录后绑定 PDA，验证扫码和提交。
+> [!IMPORTANT]
+> The included Compose configuration is for isolated testing only. Validate the release on the target server and a physical PDA before rollout.
 
-仓库中的 Compose 配置仅用于隔离验证。上线前请在目标服务器和真机上完成验收。
+1. **Build the release image** from the repository root.
 
-[部署与回退](docs/deployment.md) · [PDA 构建与接入](docs/android.md) · [管理手册](docs/admin.md) · [备份与恢复](docs/recovery.md)
+   ```sh
+   docker build --target release -t paperless-inspection:release .
+   ```
+
+2. **Configure the containers.** Set `INSPECTION_ENV=production` and supply a dedicated PostgreSQL connection string through `INSPECTION_URL` using the `postgresql+psycopg` driver. Set `INSPECTION_QR_BASE` to the internal HTTPS base URL.
+3. **Initialize the database.** Run `alembic upgrade head` as a separate migration job. On a fresh installation only, run `python -m backend.first_admin W1 Workshop admin Administrator` interactively and enter the password when prompted.
+4. **Verify access.** Start the application behind an HTTPS reverse proxy targeting container port `8000`. Check `/healthz`, pair a PDA, and submit a test inspection.
+
+## 📚 Guides and templates
+
+The guides and spreadsheet templates are in Simplified Chinese.
+
+[Android setup](docs/android.md) · [Administration](docs/admin.md) · [Excel templates](docs/import-templates/) · [Deployment and rollback](docs/deployment.md) · [Backup and recovery](docs/recovery.md)
