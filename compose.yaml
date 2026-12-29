@@ -1,0 +1,36 @@
+name: paperless-s6-verify
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: verify
+      POSTGRES_DB: inspection_verify
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: [pgverify:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "verify", "-d", "inspection_verify"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    build:
+      context: .
+      target: verification
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      INSPECTION_ENV: verification
+    secrets: [db_password]
+    ports: ["127.0.0.1:18126:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=3)"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+secrets:
+  db_password:
+    file: ./.local/docker.password
+volumes:
+  pgverify:

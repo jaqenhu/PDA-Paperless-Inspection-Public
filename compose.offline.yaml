@@ -1,0 +1,7 @@
+# Run with -p paperless-s6-offline, independently from the host-accessible project.
+services:
+  app:
+    ports: !reset []
+networks:
+  default:
+    internal: true

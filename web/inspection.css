@@ -1,0 +1,376 @@
+.s3,
+.s3card,
+.s3phone,
+.s3field,
+.s3success,
+.s3bottom,
+.s3help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+  font: 16px var(--font);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.s3card,
+.s3stats,
+.s3bar,
+.s3phone {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 10px #1b3e7207;
+}
+.s3 button {
+  font-family: var(--font);
+  min-height: 38px;
+  border-radius: 8px;
+  transition:
+    background var(--normal) var(--ease),
+    transform var(--fast) var(--ease);
+}
+.s3 button:active {
+  transform: scale(0.98);
+}
+.s3 button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.s3row,
+.s3bar,
+.s3tabs,
+.s3choices,
+.s3stats,
+.s3number,
+.s3shift {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.s3row {
+  justify-content: space-between;
+}
+.s3row span,
+.s3 p,
+.s3help {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.s3card h2,
+.s3phone h2 {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.s3row svg,
+.s3phone h2 svg,
+.s3line svg {
+  color: var(--blue);
+}
+.s3tabs {
+  border-bottom: 1px solid var(--line);
+  color: var(--blue);
+}
+.s3tabs b {
+  border-bottom: 3px solid;
+  padding: 12px;
+}
+.s3bar {
+  padding: 14px 18px;
+  gap: 16px;
+}
+.s3bar button {
+  margin-left: auto;
+}
+/* Backup actions sit beside their field instead of being pushed to the edge. */
+.s3bar.op-backupbar button,
+.s3bar.op-backupbar button.op-blue {
+  margin-left: 0;
+}
+.s3 input:not([hidden]),
+.s3 select,
+.s3 textarea,
+.s3chip,
+.s3choices button,
+.s3number {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--line), var(--muted) 28%);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  min-height: 42px;
+  min-width: 0;
+  max-width: 100%;
+}
+.s3 input:focus,
+.s3 select:focus,
+.s3 textarea:focus,
+.s3number:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.s3table {
+  overflow: auto;
+  max-height: 65vh;
+}
+.s3table th {
+  position: sticky;
+  top: 0;
+}
+.s3table td,
+.s3table th {
+  padding: 6px 12px;
+}
+.s3table td {
+  font-weight: 400;
+}
+.s3 .s3fault,
+.s3 [role="alert"],
+.s3 .invalid .s3number {
+  background: color-mix(in srgb, var(--red) 9%, var(--surface));
+  color: var(--red);
+  border-color: var(--red);
+}
+.s3 [role="alert"] {
+  padding: 10px;
+  border-radius: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.s3sim {
+  display: flex;
+  justify-content: center;
+  gap: 44px;
+  align-items: start;
+}
+.s3phone {
+  width: min(100%, 414px);
+  background: linear-gradient(160deg, var(--canvas), var(--surface));
+  padding: 16px 14px 0;
+  max-height: calc(100dvh - 124px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 8px 26px #172d5512;
+}
+.s3phone .s3card {
+  gap: 4px;
+  padding: 12px;
+}
+.s3phone .s3row span {
+  font-size: 14px;
+}
+.s3phone h1 {
+  font-size: 29px;
+}
+.s3phone .s3line {
+  justify-content: flex-start;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 12px;
+}
+.s3line:hover,
+.s3chip:hover,
+.s3choices button:hover {
+  background: var(--canvas);
+}
+.s3help {
+  max-width: 285px;
+  margin-top: 40px;
+}
+.s3 .s3primary,
+.s3 .s3scan {
+  background: #1555f5;
+  color: white;
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: 600;
+  width: 100%;
+}
+.s3 .s3scan {
+  background: linear-gradient(130deg, #1766fa, #114ce8);
+  flex-direction: column;
+  font-size: 28px;
+  border-radius: 12px;
+  min-height: 178px;
+}
+.s3scan span {
+  font-size: 15px;
+  font-weight: 400;
+}
+.s3 .s3primary:hover,
+.s3 .s3scan:hover {
+  background: #1748ca;
+}
+.s3stats {
+  justify-content: space-around;
+  padding: 14px 6px;
+  gap: 12px;
+}
+.s3stats div {
+  display: grid;
+  text-align: center;
+  min-width: 65px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.s3stats b {
+  font-size: 27px;
+  color: var(--text);
+}
+.s3stats [data-state="待检"] b {
+  color: var(--amber);
+}
+.s3stats [data-state="当前漏检"] b,
+.s3stats [data-state="漏检"] b { color: var(--red); }
+.s3stats [data-state="已完成"] b,
+.s3success > svg {
+  color: var(--green);
+}
+.s3phone progress {
+  accent-color: var(--blue);
+  height: 14px;
+  flex: 1;
+  min-width: 50px;
+}
+.s3field {
+  gap: 8px;
+  margin: 18px 0;
+}
+.s3 small {
+  background: var(--tint);
+  color: var(--blue);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.s3number {
+  flex-wrap: nowrap;
+  padding: 0 12px 0 0;
+}
+.s3 .s3number input:not([hidden]) {
+  font-size: 29px;
+  font-weight: 700;
+  flex: 1;
+  width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 4px 12px;
+}
+.s3choices button {
+  flex: auto;
+  min-height: 46px;
+}
+.s3choices button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--blue);
+  font-weight: 700;
+}
+.s3 strong {
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.s3bottom {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding: 10px 0;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.s3bottom strong {
+  justify-content: center;
+}
+.s3phone .s3bottom button {
+  flex-direction: column;
+  font-size: 14px;
+}
+.s3phone .s3bottom .s3primary {
+  font-size: 18px;
+}
+.s3success {
+  text-align: center;
+  justify-items: center;
+  padding: 60px 4px;
+  animation: appear var(--layer) var(--ease);
+}
+.s3success .s3card {
+  width: 100%;
+  text-align: left;
+}
+.s3pair,
+.s3grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.s3pair label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.s3shift input {
+  flex: 1;
+  width: 90px;
+}
+.s3chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+@media (max-width: 1100px) {
+  .s3pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s3help {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .s3grid {
+    grid-template-columns: 100%;
+  }
+  .s3card {
+    padding: 12px;
+  }
+  .s3phone {
+    padding: 8px 8px 0;
+    max-height: calc(100dvh - 92px);
+  }
+  .s3field .s3row {
+    gap: 4px;
+  }
+  .s3shift {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .s3shift input {
+    width: 100%;
+  }
+  .s3bar {
+    gap: 8px;
+  }
+  .s3phone .s3row span {
+    font-size: 13px;
+  }
+}
+
+.s3 .op-backupbar input[type="checkbox"]:not([hidden]) {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  padding: 0;
+  vertical-align: middle;
+  accent-color: var(--blue);
+}
