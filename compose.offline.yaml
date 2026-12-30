@@ -1,3 +1,4 @@
+# Remove published app ports and restrict services to the internal Compose network.
 # Run with -p paperless-s6-offline, independently from the host-accessible project.
 services:
   app:
