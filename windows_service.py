@@ -1,4 +1,5 @@
 """Windows double-click controls. Only the managed process observes its stop file."""
+# The stop command signals the managed process through a file.
 
 import json
 import msvcrt
