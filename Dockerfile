@@ -1,3 +1,4 @@
+# Build the web console once and share the runtime between verification and release.
 FROM node:24-bookworm-slim AS web
 WORKDIR /build
 COPY package*.json ./
