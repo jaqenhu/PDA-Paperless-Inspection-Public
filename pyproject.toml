@@ -1,3 +1,4 @@
+# The backend supports Python 3.12 and 3.13.
 [project]
 name = "paperless-inspection"
 version = "0.1.0"
