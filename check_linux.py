@@ -1,4 +1,4 @@
-"""Build and smoke-test the isolated Linux Compose project on Windows/Linux."""
+"""Build the Linux stack and smoke-test it in an isolated Compose project on Windows or Linux."""
 
 import os
 import secrets
