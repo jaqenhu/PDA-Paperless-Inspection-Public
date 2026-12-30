@@ -3,6 +3,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       onwarn(warning, warn) {
+        // Ignore use-client directives in bundled modules and report other warnings.
         if (warning.code === "MODULE_LEVEL_DIRECTIVE" && warning.message.includes("use client")) return;
         warn(warning);
       },
