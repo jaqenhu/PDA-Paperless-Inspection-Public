@@ -83,3 +83,5 @@ The first run creates a local database and loads sample data. Open the [web cons
 The guides and spreadsheet templates are in Simplified Chinese.
 
 [Android setup](docs/android.md) · [Administration](docs/admin.md) · [Excel templates](docs/import-templates/) · [Deployment and rollback](docs/deployment.md) · [Backup and recovery](docs/recovery.md)
+
+**Explore the code** · [Android scanner](android/) · [Inspection API](backend/) · [Web console](web/) · [Test suites](tests/)
