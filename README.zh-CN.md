@@ -81,3 +81,5 @@ Copy-Item node_modules/@fontsource/source-serif-4/LICENSE dist/Source-Serif-LICE
 ## 📚 指南与模板
 
 [PDA 构建与接入](docs/android.md) · [管理手册](docs/admin.md) · [Excel 导入模板](docs/import-templates/) · [部署与回退](docs/deployment.md) · [备份与恢复](docs/recovery.md)
+
+**源码导航** · [PDA 扫码与录入](android/) · [巡检接口与排程](backend/) · [Web 管理端](web/) · [测试说明](tests/)
