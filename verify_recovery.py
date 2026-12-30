@@ -1,4 +1,5 @@
 """Local preflight. Resets inspection_test only, with random disposable recovery databases."""
+# Use only disposable test data: this check resets inspection_test.
 
 import base64
 import io
