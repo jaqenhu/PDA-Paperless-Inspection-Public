@@ -1,3 +1,4 @@
+# Resolved Python dependencies. Regenerate with uv lock after changing pyproject.toml.
 version = 1
 revision = 3
 requires-python = ">=3.12, <3.14"
