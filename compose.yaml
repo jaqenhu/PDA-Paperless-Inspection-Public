@@ -1,3 +1,4 @@
+# This stack pairs the verification image with a dedicated PostgreSQL database.
 name: paperless-s6-verify
 services:
   db:
