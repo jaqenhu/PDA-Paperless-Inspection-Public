@@ -1,3 +1,4 @@
+# Keep local environments, dependency caches and build output out of version control.
 .venv/
 .uv-cache/
 .local/
