@@ -1,4 +1,5 @@
 """Smoke test, shipped only in the verification image."""
+# Run inside the verification image with the application already running.
 
 import base64
 import http.cookiejar
