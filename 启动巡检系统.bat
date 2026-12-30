@@ -1,4 +1,5 @@
 @echo off
+rem Start the inspection system with the project virtual environment.
 setlocal
 cd /d "%~dp0" || exit /b 1
 ".venv\Scripts\python.exe" -X utf8 windows_service.py start
