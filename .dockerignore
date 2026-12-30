@@ -1,3 +1,4 @@
+# Exclude everything by default, then include the inputs required by the build stages.
 **
 !package*.json
 !web/
