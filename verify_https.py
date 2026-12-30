@@ -1,4 +1,5 @@
 """Loopback TLS preflight. No machine trust-store changes, no production database."""
+# Keep certificate trust local to this check.
 
 import os
 import secrets
