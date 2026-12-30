@@ -1,4 +1,4 @@
-"""Windows development cluster helper. Never connects to production."""
+"""Manage the local Windows development cluster without connecting to production."""
 
 import os
 import secrets
